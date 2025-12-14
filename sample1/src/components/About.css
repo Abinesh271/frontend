@@ -1,0 +1,10 @@
+body{
+    background-color: blueviolet;
+}
+img{
+    width: 500px;
+}
+.card-body{
+background-color:lavender;
+border-radius: 5px;
+}
