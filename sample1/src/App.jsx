@@ -1,189 +1,66 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
-// import About from './components/About'
-// import Home from './components/Home'
-// import Logo from './components/Logo'
-import Project from './components/project'
-
-function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-      {/* <About/> */}
-      {/* <Home/> */}
-    {/* <Logo/> */}
-      <Project/>
-    </>
-  )
-}
-
-export default App
-
-
-
-//errors
-
-// import React, { useState } from 'react'
-
-// const[data,setdata]=useState(20);
-
+// import { useState } from 'react'
+// import reactLogo from './assets/react.svg'
+// import viteLogo from '/vite.svg'
+// import './App.css'
+// // import About from './components/About'
+// // import Home from './components/Home'
+// // import Logo from './components/Logo'
+// import Project from './Components/Project'
+// // import { BrowserRouter, Routes, Route} from "react-router-dom";
+// // import Practice from './components/Practice'
+// // import Login from "./Login"
 
 // function App() {
-//   setdata(data+100)
+//   const [count, setCount] = useState(0)
+
 //   return (
-//     <div>
-//       <h1>data</h1>
-//       <button onClick={demo}>Click</button>
-//     </div>
+//     <>
+//       {/* <About/> */}
+//       {/* <Home/> */}
+//     {/* <Logo/> */}
+//       {/* <Practice/> */}
+//       <Project/>
+    
+         
+      
+//     </>
 //   )
 // }
 
 // export default App
 
-// import React, { useState } from "react";
+import { useState } from 'react'
 
-// function App() {
-//   const [data, setData] = useState(0)
+import './App.css'
 
-//   const demo = () =>{
-//     setData(data+100);
-//   };
+import Project from './Components/Project'
 
-//   return (
-//     <div>
-//       <h1>{data}</h1>
-//       <button onClick={demo}>Click</button>
-//     </div>
-//   );
-// }
+import Login from "./components/Login"
 
-// export default App;
+import {
+  BrowserRouter as Router,
+  Route,
+  Routes,
+  Navigate,
+} from "react-router-dom";
 
-//boolean
- 
-// import React, {useState}from 'react';
+function App() {
 
-// function App() {
-//   const[show, setShow] = useState(true);
-//   return (
-//     <button onClick={()=>{setShow(!show)}}>{show?"light":"dark"}</button>
-//   );
-// }
+  return (
 
-// export default App;
+      <Router>
+        <Routes>
+          <Route
+          path="/"
+          element= {<Project/>}
+          />
+          <Route
+          path="/login"
+          element= {<Login/>}
+          />
+        </Routes>
+      </Router>
+  );
+}
 
-
-//array errors
-// import React, { useState } from 'react'
-
-// function App() {
-//   const friends = [Abinesh, Manoj, Sathishkumar, Rooban, Vijay, Lakshmanan, Arun, Tharun, Solairaja, Periyasamy ];
-//   const [friends, setFriends] = useState(0);
-//   const nextFriend = () => {
-//     setIndex((friends + 1) % friends.length);
-//   };
-
-//   return (
-//      <button onClick={nextFriend}>
-//       {friends[friends]}
-//     </button>
-//   );
-// }
-
-// export default App;
-
-
-// import React, { useState } from 'react';
-
-// function App() {
-//   const friends = [
-//     "Abinesh", "Manoj", "Sathishkumar", "Rooban", "Vijay",
-//     "Lakshmanan", "Arun", "Tharun", "Solairaja", "Periyasamy"
-//   ];
-
-//   const [index, setIndex] = useState(0);
-
-//   const nextFriend = () => {
-//     setIndex((index + 1) % friends.length);
-//   };
-
-//   return (
-//     <button onClick={nextFriend}>
-//       {friends[index]}
-//     </button>
-//   );
-// }
-
-// export default App;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-// import {useState} from 'react'
-
-// function App() {
-
-//   const arr =["Abinesh", "Manoj", "Sathishkumar", "Rooban", "Vijay","Lakshmanan", "Arun", "Tharun", "Solairaja", "Periyasamy"];
-//   const [index, setIndex] = useState(0);
-
-//   const next = () => {
-//     setIndex((prev) => (prev+1) % arr.length);
-//   };
-
- 
-
-//   const prev = () => {
-//     setIndex((prev) => (prev-1 < 0 ?  arr.length - 1 : prev -1));
-//   };
-
-//   return (
-//     <div>
-//       <h1>{arr[index]}</h1>
-//       <div id=''>
-        
-//         <button className='name' onClick={prev}>Previous</button>
-//         <button className='name1' onClick={next}>Next</button>
-//       </div>
-//     </div>
-//   );
-// }
-
-// export default App;
-
-
-//card
-
-// import React from "react";
-
-// function Card({ id, name, email, address }) {
-//   return (
-//     <div style={{
-//       border: "1px solid #ccc",
-//       padding: "15px",
-//       margin: "10px",
-//       borderRadius: "10px",
-//       width: "250px",
-//       backgroundColor: "#f7f7f7"
-//     }}>
-//       <h3>ID: {id}</h3>
-//       <p><strong>Name:</strong> {name}</p>
-//       <p><strong>Email:</strong> {email}</p>
-//       <p><strong>Address:</strong> {address}</p>
-//     </div>
-//   );
-// }
-
-// export default Card;
+export default App;

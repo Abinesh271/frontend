@@ -1,18 +1,61 @@
 import React, { useState, useMemo } from "react";
+import { useNavigate } from "react-router-dom";
+
 import "./Project.css";
 
 const Project = () => {
   const MENU = [
     {
       id: 1,
-      title: "Margherita Pizza",
-      category: "Pizza",
-      price: 299,
-      desc: "Classic cheese & tomato",
-      img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcLhvDixSRJ50Ss4zpM3phiVm1VoJp6UI3OA&s",
+      title: "Meals",
+      category: "Meals",
+      price: 100,
+      desc: "sambar",
+      img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBSO78QwsmVMRpZWApWHJBxHsjsyf8amzPCg&s",
     },
     {
       id: 2,
+      title: "idly",
+      category: "idly",
+      price: 50,
+      desc: "Typically served hot with coconut chutney, spicy potato filling (masala), or vegetable kurma",
+      img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnb-lKVAuwlpsdjWGrrjiFymNIQdKCeflFpg&s",
+    },
+    {
+      id: 3,
+      title: "Dosa",
+      category: "Dosa",
+      price: 50,
+      desc: "Typically served hot with coconut chutney, spicy potato filling (masala), or vegetable kurma",
+      img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQp5t85ZQE9Vg16vjoKdUgsa71srbrBjskRIg&s",
+    },
+   
+    {
+      id: 4,
+      title: "Ghee Roast",
+      category: "Dosa",
+      price: 100,
+      desc: "Typically served hot with coconut chutney, spicy potato filling (masala), or vegetable kurma",
+      img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQp5t85ZQE9Vg16vjoKdUgsa71srbrBjskRIg&s",
+    },
+     {
+      id: 5,
+      title: "Shawarma",
+      category: "Shawarma",
+      price: 200,
+      desc: " spicy, creamy  mayonnaise",
+      img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkho3ugxw-oP-KYH3-PWkuqVK5BQSrQUVFqQ&s",
+    },
+    {
+      id: 6,
+      title: "Shawarma",
+      category: "Shawarma",
+      price: 150,
+      desc: " Mexican Shawarma spicy, creamy Mexican mayonnaise",
+      img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkho3ugxw-oP-KYH3-PWkuqVK5BQSrQUVFqQ&s",
+    },
+    {
+      id: 7,
       title: "Pepperoni Pizza",
       category: "Pizza",
       price: 399,
@@ -20,7 +63,7 @@ const Project = () => {
       img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDo11mjZvgfKdWKSGGctymVsZiLEIPkoINWQ&s",
     },
     {
-      id: 3,
+      id: 8,
       title: "Veg Burger",
       category: "Burgers",
       price: 149,
@@ -28,7 +71,7 @@ const Project = () => {
       img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRk5PygqkcKt-C8sLmGAaBT13I8VjSysDGtUg&s",
     },
     {
-      id: 4,
+      id: 9,
       title: "Chicken Burger",
       category: "Burgers",
       price: 199,
@@ -36,7 +79,7 @@ const Project = () => {
       img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOE4LYLSUaRXG8xLj_JL9imyu4ICB_DJL9iA&s",
     },
     {
-      id: 5,
+      id: 10,
       title: "Paneer Butter Masala",
       category: "Indian",
       price: 259,
@@ -44,7 +87,7 @@ const Project = () => {
       img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSX3kRCazu3iCdvfU5IjFEMphk0SQWuMoOF1Q&s",
     },
     {
-      id: 6,
+      id: 11,
       title: "Naan (2 pcs)",
       category: "Indian",
       price: 79,
@@ -52,7 +95,7 @@ const Project = () => {
       img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRF14CMruzjIbtnMmZBuUfxXH_KWxmlOf_4gQ&s",
     },
     {
-      id: 7,
+      id: 12,
       title: "Caesar Salad",
       category: "Salads",
       price: 149,
@@ -60,7 +103,7 @@ const Project = () => {
       img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWERHN98rKkFD4HNgTW_QNM6phu6DSnv7gvQ&s",
     },
     {
-      id: 8,
+      id: 13,
       title: "French Fries",
       category: "Sides",
       price: 99,
@@ -68,7 +111,7 @@ const Project = () => {
       img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmTUu7aCGYv9PYLmO1xG259rm6RbSMzWFavA&s",
     },
     {
-      id: 9,
+      id: 14,
       title: "Chocolate Shake",
       category: "Beverages",
       price: 129,
@@ -76,7 +119,7 @@ const Project = () => {
       img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSG5sWfEb7NfoqXY2A4EFLcQNhpJFdoc3jjZQ&s",
     },
     {
-      id: 10,
+      id: 15,
       title: "Ice Cream",
       category: "Icecream",
       price: 100,
@@ -84,7 +127,7 @@ const Project = () => {
       img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQdgM_VwsAM6FCz7N8upBXJHmb93IRC2yDBA&s",
     },
     {
-      id: 11,
+      id: 16,
       title: "Ice Cream",
       category: "Icecream",
       price: 100,
@@ -92,7 +135,7 @@ const Project = () => {
       img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFXgxZMfw2taINswxHDqbYOJMAnGUKrWqE8w&s",
     },
     {
-      id: 12,
+      id: 17,
       title: "Ice Cream",
       category: "Icecream",
       price: 100,
@@ -100,7 +143,7 @@ const Project = () => {
       img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmCLFB8TdJLwS4DZOpRi6J0cqFr1sh0aICWQ&s",
     },
     {
-      id: 13,
+      id: 18,
       title: "Veg Sandwich",
       category: "Sandwich",
       price: 149,
@@ -108,7 +151,7 @@ const Project = () => {
       img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1in2WcE-1lG_M1_5F7pN8MolaFdxYo2Cvtw&s",
     },
     {
-      id: 14,
+      id: 19,
       title: "Chicken Sandwich",
       category: "Sandwich",
       price: 199,
@@ -116,7 +159,7 @@ const Project = () => {
       img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQ-N-65TEyk6sYF1j7a3qAarBlrWwagiTgHRg9U3nniQ&s",
     },
     {
-      id: 15,
+      id: 20,
       title: "Grill Chicken",
       category: "Grill",
       price: 500,
@@ -180,10 +223,36 @@ const Project = () => {
   const totalCount = cartKeys.reduce((sum, key) => sum + cart[key].qty, 0);
 
   const handleCheckout = () => {
-    if (!cartKeys.length) return alert("Your cart is empty.");
-    alert("Order placed successfully!");
-    setCart({});
-  };
+  if (!cartKeys.length) {
+    alert("Your cart is empty.");
+    return;
+  }
+
+  if (!address.trim()) {
+    alert("Please enter your delivery address.");
+    return;
+  }
+
+  if (!phone.trim() || phone.length < 10) {
+    alert("Please enter a valid phone number.");
+    return;
+  }
+
+  alert(
+    `Order placed successfully!\n\nAddress: ${address}\nPhone: ${phone}`
+  );
+
+  setCart({});
+  setAddress("");
+  setPhone("");
+};
+
+
+  const navigate = useNavigate();
+  const [address, setAddress] = useState("");
+const [phone, setPhone] = useState("");
+
+
 
   return (
     <div className="container">
@@ -192,12 +261,15 @@ const Project = () => {
           <div className="logo">FN</div>
           <div>
             <div style={{ fontWeight: 700 }}>Food Now</div>
-            <div className="small muted">Fast & Fresh • Your city</div>
+            <div className="small-muted">Fast & Fresh • Your city</div>
           </div>
         </div>
         <div className="nav-actions">
-          <div className="badge">🔥 20-30 min</div>
-          <button className="btn-login">Login</button>
+          <div className="badge"> 20-30 min</div>
+         <button className="btn-login" onClick={() => navigate("/login")}>
+  Login
+</button>
+
           <button className="btn-cart btn-primary">Cart ({totalCount})</button>
         </div>
       </header>
@@ -292,17 +364,38 @@ const Project = () => {
               })
             )}
           </div>
-          <div className="checkout">
-            <div className="small muted">
-              Total: <strong>{formatINR(totalAmount)}</strong>
-            </div>
-            <button className="btn btn-primary" onClick={handleCheckout}>
-              Checkout
-            </button>
-          </div>
+        <div className="checkout">
+  <div className="checkout-details">
+    <input
+      className="input"
+      type="text"
+      placeholder="Delivery Address"
+      value={address}
+      onChange={(e) => setAddress(e.target.value)}
+    />
+
+    <input
+      className="input"
+      type="tel"
+      placeholder="Phone Number"
+      value={phone}
+      onChange={(e) => setPhone(e.target.value)}
+    />
+  </div>
+
+  <div className="small muted">
+    Total: <strong>{formatINR(totalAmount)}</strong>
+  </div>
+
+  <button className="btn btn-primary" onClick={handleCheckout}>
+    Checkout
+  </button>
+</div>
+
         </aside>
       </main>
     </div>
+    
   );
 };
 

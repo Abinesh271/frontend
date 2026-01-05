@@ -19,7 +19,8 @@
 body {
   background: #f6f6f6;
   color: #333;
-   background: linear-gradient(whitesmoke,lavender);
+   /* background: linear-gradient(rgb(227, 8, 8),lavender); */
+  
   
 }
 
@@ -61,6 +62,9 @@ header {
 .small {
   font-size: 13px;
 }
+.small-muted{
+  color: white;
+}
 
 .nav-actions {
   display: flex;
@@ -83,6 +87,7 @@ header {
   cursor: pointer;
   transition: 0.2s;
   box-shadow: 0 0 5px  orangered;
+  color: black;
 }
 
 .btn:hover {
@@ -97,6 +102,7 @@ header {
 
 .btn-primary:hover {
   background: linear-gradient(red,yellow);
+  
 }
 
 
@@ -127,6 +133,7 @@ header {
 }
 
 
+
 .main {
   margin-top: 25px;
   display: grid;
@@ -147,13 +154,13 @@ header {
   border: 1px solid #bca300;
   cursor: pointer;
   border-radius: 10px;
-  background: white;
+  background: black;
   box-shadow: 0 0 5px orangered;
 }
 
 .cat.active {
   background: linear-gradient(red,yellow);
-  color: white;
+  color: black;
   border-color: #ff5722;
 }
 
